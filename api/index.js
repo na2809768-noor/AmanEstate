@@ -14,7 +14,8 @@ const app = express();
 app.use(cors({
   origin: [
     "http://localhost:5173",
-    "https://aman-estate.vercel.app"
+    "https://aman-estate.vercel.app",
+    "https://aman-estate-web.vercel.app"
   ],
   credentials: true,
 }));
