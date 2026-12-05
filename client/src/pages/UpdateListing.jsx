@@ -53,7 +53,7 @@ const navigate = useNavigate();
           throw new Error('Please sign in first');
         }
 
-        const res = await fetch(`/api/listing/get/${listingId}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/listing/get/${listingId}`, {
           method: 'GET',
           cache: 'no-store',
           credentials: 'include',
@@ -301,7 +301,7 @@ const navigate = useNavigate();
     setLoading(true);
 
     try {
-      const res = await fetch(`/api/listing/update/${listingId}`, {
+     const res = await fetch(`${import.meta.env.VITE_API_URL}/api/listing/update/${listingId}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
