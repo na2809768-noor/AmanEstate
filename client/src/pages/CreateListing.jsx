@@ -225,7 +225,7 @@ export default function CreateListing() {
     'Content-Type': 'application/json',
   },
   credentials: 'include',
-  body: JSON.stringify(formData),
+body: JSON.stringify(listingData),
 });
 
       const data = await res.json();
