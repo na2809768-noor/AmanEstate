@@ -1,4 +1,3 @@
-
 import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
@@ -28,10 +27,8 @@ let isConnected = false;
 
 const connectDB = async () => {
   if (isConnected) return;
-
   await mongoose.connect(process.env.MONGO);
   isConnected = true;
-  console.log("MongoDB Connected");
 };
 
 app.use(async (req, res, next) => {
@@ -55,11 +52,9 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
-  const statusCode = err.statusCode || 500;
-
-  res.status(statusCode).json({
+  res.status(err.statusCode || 500).json({
     success: false,
-    statusCode,
+    statusCode: err.statusCode || 500,
     message: err.message || "Internal Server Error",
   });
 });
