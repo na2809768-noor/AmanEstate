@@ -131,7 +131,7 @@ export default function Profile() {
       setUpdateSuccess(false);
       dispatch(updateUserStart());
 
-      const res = await fetch(`/api/user/update/${currentUser._id}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/user/update/${currentUser._id}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -160,7 +160,7 @@ export default function Profile() {
     try {
       dispatch(deleteUserStart());
 
-      const res = await fetch(`/api/user/delete/${currentUser._id}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/user/delete/${currentUser._id}`, {
         method: 'DELETE',
         credentials: 'include',
       });
@@ -183,7 +183,7 @@ export default function Profile() {
     try {
       dispatch(signOutUserStart());
 
-      const res = await fetch('/api/auth/signout', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/auth/signout`, {
         credentials: 'include',
       });
 
@@ -212,7 +212,7 @@ export default function Profile() {
       setLoadingListings(true);
 
       const res = await fetch(
-        `/api/user/listings/${currentUser._id}`,
+        `${import.meta.env.VITE_API_URL}/api/user/listings/${currentUser._id}`,
         {
           method: 'GET',
           credentials: 'include',
@@ -240,7 +240,7 @@ export default function Profile() {
 
   const handleListingDelete = async (listingId) => {
     try {
-      const res = await fetch(`/api/listing/delete/${listingId}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/api/listing/delete/${listingId}`, {
         method: 'DELETE',
         credentials: 'include',
       });
