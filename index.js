@@ -15,7 +15,8 @@ const app = express();
 app.use(cors({
   origin: [
     "http://localhost:5173",
-    "https://aman-estate.vercel.app"
+    "https://aman-estate.vercel.app",
+    "https://amanestate-5od9xrss1-travel-tou.vercel.app"
   ],
   credentials: true,
 }));
@@ -55,12 +56,11 @@ app.use((req, res) => {
 
 app.use((err, req, res, next) => {
   const statusCode = err.statusCode || 500;
-  const message = err.message || "Internal Server Error";
 
-  return res.status(statusCode).json({
+  res.status(statusCode).json({
     success: false,
     statusCode,
-    message,
+    message: err.message || "Internal Server Error",
   });
 });
 
