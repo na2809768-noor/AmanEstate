@@ -7,6 +7,12 @@ import listingRouter from "./routes/listing.route.js"
 import cookieParser from "cookie-parser";
 import path from "path";
 
+import app from "../index.js";
+
+app.listen(3000, () => {
+  console.log("Server is running on port 3000");
+});
+
 dotenv.config();
 const __dirname = path.resolve();
 
